@@ -3,7 +3,8 @@
 ## 全体像
 
 totora はクライアント 3 種(Web・iOS・Android)と、Cloudflare 上のサーバーで構成されます。
-サーバーは常駐サーバーを持たず、すべて Cloudflare のエッジで動きます。
+
+常駐するサーバーはなく、すべて Cloudflare のエッジで動きます。
 
 | 部品 | 役割 |
 | --- | --- |
@@ -18,6 +19,7 @@ totora はクライアント 3 種(Web・iOS・Android)と、Cloudflare 上の�
 ## クライアント
 
 Web とアプリは同じ React のコードベースです。
+
 画面幅でレイアウトを切り替え(561px 以上は Web レイアウト)、iPad も同じ判定で扱います。
 
 アプリは Capacitor で包み、次の機能をネイティブで実装しています。
@@ -33,6 +35,7 @@ Web とアプリは同じ React のコードベースです。
 ## データの規則
 
 タイムラインは「日付 > 場所 > 予定(移動・イベント・宿泊)」の階層です。
+
 この形を仕様書に規則として書き、スキーマのコメントと検証スクリプトで守っています。
 
 例:
@@ -44,6 +47,7 @@ Web とアプリは同じ React のコードベースです。
 ## API 契約
 
 API の型は Protocol Buffers で定義し、TypeScript と Rust の両方の型を生成します。
+
 TypeScript から Rust へ移すとき、両方が同じ契約に従うことをコンパイル時に保証するためです。
 
 移行は次の順で進めます。
@@ -60,7 +64,7 @@ flowchart LR
   CI --> Merge[main にマージ]
   Merge --> Tag[バージョンタグ]
   Tag --> QA[QA 環境へ自動デプロイ]
-  QA --> Approve{人が確認・承認}
+  QA --> Approve{確認・承認}
   Approve --> Prod[本番 Web]
   Approve --> TF[TestFlight]
   Approve --> FAD[Firebase App Distribution]
